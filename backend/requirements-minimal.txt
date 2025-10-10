@@ -1,0 +1,22 @@
+# Minimal requirements for getting the API server running
+# Use this for initial setup, then install requirements.txt for full TTS functionality
+
+# Web framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+pydantic>=2.4.0
+pydantic-settings>=2.0.0
+
+# File handling
+aiofiles>=23.2.0
+
+# Audio processing (minimal)
+pydub>=0.25.1
+ffmpeg-python>=0.2.0
+
+# Development
+python-dotenv>=1.0.0
+
+# Testing
+httpx>=0.25.0
