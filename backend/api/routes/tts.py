@@ -247,9 +247,8 @@ async def process_tts_job(
             jobs_status[job_id]["progress"] = 30
 
         # Use F5-TTS CLI to generate audio
-        # CRITICAL FIX: Use actual Portuguese audio and matching text
-        portuguese_ref_audio = "./data/reference_voices/portuguese_ref.mp3"
-        portuguese_ref_text = "Olá, meu nome é assistente de voz. Eu falo português brasileiro fluentemente."
+        # Try using DEFAULT reference (no custom audio)
+        # The Portuguese model might work better with its default settings
 
         cmd = [
             "python",
@@ -267,28 +266,18 @@ async def process_tts_job(
             f"{job_id}.wav",
             "--device",
             device,
-            # Use Portuguese reference audio and text
-            "--ref_audio",
-            portuguese_ref_audio,
-            "--ref_text",
-            portuguese_ref_text,
+            # NOT specifying ref_audio - use model defaults
         ]
 
-        # Check if custom voice exists (must have Portuguese audio and matching text!)
+        # Check if custom voice exists
         custom_ref_audio = f"./data/reference_voices/{voice_id}.wav"
-        custom_ref_text_file = f"./data/reference_voices/{voice_id}.txt"
 
-        if Path(custom_ref_audio).exists() and Path(custom_ref_text_file).exists():
-            # Use custom Portuguese voice
-            custom_ref_text = (
-                Path(custom_ref_text_file).read_text(encoding="utf-8").strip()
-            )
+        if Path(custom_ref_audio).exists():
+            # Use custom Portuguese voice (without ref_text for auto-transcription)
             # Update the command with custom audio
             for i, arg in enumerate(cmd):
                 if arg == "--ref_audio":
                     cmd[i + 1] = custom_ref_audio
-                elif arg == "--ref_text":
-                    cmd[i + 1] = custom_ref_text
 
         # Update progress
         if job_id in jobs_status:

@@ -12,14 +12,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from dotenv import load_dotenv
 
-from api.routes import tts
+from api.routes import tts_xtts as tts  # Using XTTS-v2 instead of F5-TTS
 
 # Load environment variables
 load_dotenv()
 
 # Configuration
-APP_NAME = os.getenv("APP_NAME", "F5-TTS-Portuguese")
-APP_VERSION = os.getenv("APP_VERSION", "1.0.0")
+APP_NAME = os.getenv("APP_NAME", "XTTS-v2-Portuguese")
+APP_VERSION = os.getenv("APP_VERSION", "2.0.0")
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 CORS_ORIGINS = os.getenv("CORS_ORIGINS", '["http://localhost:3000"]')
 API_PREFIX = os.getenv("API_PREFIX", "/api")
@@ -52,7 +52,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title=APP_NAME,
     version=APP_VERSION,
-    description="Brazilian Portuguese Text-to-Speech API using F5-TTS model",
+    description="Brazilian Portuguese Text-to-Speech API using Coqui XTTS-v2 model",
     lifespan=lifespan,
     debug=DEBUG
 )
